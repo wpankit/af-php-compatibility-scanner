@@ -1,0 +1,18 @@
+# Plugin Check (2.2+) skips these in local scans of this development copy.
+# They are development files that never ship: see export-ignore in .gitattributes.
+.github/
+.wordpress-org/
+tests/
+vendor/
+.editorconfig
+.gitattributes
+.gitignore
+.pcpignore
+composer.json
+composer.lock
+phpcs.xml.dist
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+README.md
+SECURITY.md
+SUPPORT.md

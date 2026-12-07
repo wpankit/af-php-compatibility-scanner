@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in the plugin doesn't work as it should, or a result is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For questions about using the plugin, please use the [support forum](https://wordpress.org/support/plugin/af-php-compatibility-scanner/). Security issues go through the [security policy](https://github.com/wpankit/af-php-compatibility-scanner/security/policy), not here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: For example, the scan stops, or it reports code that is fine on the target PHP version, or it misses old code.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The code involved
+      description: For a wrong result, the plugin or theme, the file and line, and the lines of code around it.
+      render: php
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to Tools → PHP Compatibility.
+        2. Check for PHP 8.5 and scan only the plugin above.
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: plugin-version
+    attributes:
+      label: Plugin version
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: WordPress and PHP versions, and the target PHP version checked
+      placeholder: e.g. WordPress 7.1, site on PHP 8.2, checked for PHP 8.5
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Errors or logs
+      description: PHP errors from debug.log or browser console errors, if any.
+      render: shell

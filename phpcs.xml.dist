@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="AF PHP Compatibility Scanner">
+	<description>WordPress coding standards and PHP 7.2+ compatibility for AF PHP Compatibility Scanner.</description>
+
+	<!-- What to check. -->
+	<file>.</file>
+	<exclude-pattern>/.git/*</exclude-pattern>
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<!-- Command-line test scripts: they print to the terminal and never ship. -->
+	<exclude-pattern>/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- Match the plugin header: WordPress 6.0+ and PHP 7.2+. -->
+	<config name="minimum_wp_version" value="6.0"/>
+	<config name="testVersion" value="7.2-"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="af-php-compatibility-scanner"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="afpcs"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
