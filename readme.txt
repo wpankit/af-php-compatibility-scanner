@@ -1,5 +1,5 @@
 === AF PHP Compatibility Scanner ===
-Contributors: applyfilters, ankitmaru
+Contributors: ankitmaru
 Tags: php, compatibility, php 8, upgrade, scanner
 Requires at least: 6.0
 Tested up to: 7.1
