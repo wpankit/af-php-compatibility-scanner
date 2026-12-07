@@ -1,5 +1,5 @@
 === AF PHP Compatibility Scanner ===
-Contributors: ankitmaru
+Contributors: applyfilters, ankitmaru
 Tags: php, compatibility, php 8, upgrade, scanner
 Requires at least: 6.0
 Tested up to: 7.1
@@ -77,7 +77,7 @@ The scanner reads code without running it. It finds the problems listed above, b
 
 = Will the scan slow down my site? =
 
-No. It runs only while you have the scanner screen open, in short steps of a few seconds. Visitors are not affected.
+No. It runs only after you start a scan, in short steps of a few seconds: on the scanner screen while it is open, and with WP-Cron in the background when you leave. It never runs on its own. Visitors are not affected.
 
 = What do "May break", "Warnings" and "Low risk" mean? =
 
