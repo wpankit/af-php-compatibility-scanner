@@ -1,8 +1,8 @@
-=== AF PHP Compatibility Scanner ===
+=== ApplyFilters PHP Upgrade Readiness ===
 Contributors: ankitmaru
 Tags: php, compatibility, php 8, upgrade, scanner
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -14,7 +14,9 @@ Check your plugins and themes before a PHP upgrade. Finds code that breaks or is
 
 Your host wants you on a newer PHP version. Will your site survive the switch?
 
-AF PHP Compatibility Scanner reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
+ApplyFilters PHP Upgrade Readiness reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
+
+This plugin is made by ApplyFilters. It is not affiliated with or endorsed by the PHP Group.
 
 = What it checks =
 
@@ -56,9 +58,9 @@ Add `--all` to include inactive plugins and themes, and `--details` to print eve
 
 On WordPress 6.9 and newer, the scanner registers three abilities with the WordPress Abilities API:
 
-* `af-php-compatibility-scanner/start-scan`: start a scan of active plugins and themes, all of them, or the ones you name.
-* `af-php-compatibility-scanner/continue-scan`: scan a few more seconds and report progress.
-* `af-php-compatibility-scanner/get-results`: the results for any PHP version, and the full problem list for one plugin or theme.
+* `applyfilters-php-upgrade-readiness/start-scan`: start a scan of active plugins and themes, all of them, or the ones you name.
+* `applyfilters-php-upgrade-readiness/continue-scan`: scan a few more seconds and report progress.
+* `applyfilters-php-upgrade-readiness/get-results`: the results for any PHP version, and the full problem list for one plugin or theme.
 
 Through the WordPress MCP adapter, an AI assistant can then answer "Is this site ready for PHP 8.5?" on its own, and an agency can check many sites the same way. Only administrators can use the abilities, and they are also available in the REST API under `/wp-abilities/v1/`.
 
@@ -70,7 +72,7 @@ The scanner reads code without running it. It finds the problems listed above, b
 
 1. Install the plugin from **Plugins → Add New**, or upload the plugin folder to `/wp-content/plugins/`.
 2. Activate it.
-3. Go to **Tools → PHP Compatibility**.
+3. Go to **Tools → PHP Readiness**.
 4. Choose the PHP version you plan to move to, pick what to scan and press **Start scan**.
 
 == Frequently Asked Questions ==

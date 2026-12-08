@@ -6,7 +6,7 @@
  * the code. It works the same on PHP 7.2 to 8.6, so a site can be checked
  * before it is upgraded.
  *
- * @package AF_PHP_Compatibility_Scanner
+ * @package ApplyFilters_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

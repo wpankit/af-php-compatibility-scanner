@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Support question
-    url: https://wordpress.org/support/plugin/af-php-compatibility-scanner/
+    url: https://wordpress.org/support/plugin/applyfilters-php-upgrade-readiness/
     about: Ask how to use the plugin on the WordPress.org support forum.
   - name: Report a security vulnerability
-    url: https://github.com/wpankit/af-php-compatibility-scanner/security/advisories/new
+    url: https://github.com/wpankit/applyfilters-php-upgrade-readiness/security/advisories/new
     about: Please report security issues privately, never in a public issue.

@@ -2,7 +2,7 @@
 /**
  * Removes everything the plugin stored.
  *
- * @package AF_PHP_Compatibility_Scanner
+ * @package ApplyFilters_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {

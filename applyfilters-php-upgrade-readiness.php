@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       AF PHP Compatibility Scanner
+ * Plugin Name:       ApplyFilters PHP Upgrade Readiness
  * Description:       Check your plugins and themes before a PHP upgrade. Scans for code that breaks or is deprecated on PHP 8.1 to 8.6, without hanging your site.
  * Version:           0.1.0
  * Requires at least: 6.0
@@ -9,9 +9,9 @@
  * Author URI:        https://applyfilters.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       af-php-compatibility-scanner
+ * Text Domain:       applyfilters-php-upgrade-readiness
  *
- * @package AF_PHP_Compatibility_Scanner
+ * @package ApplyFilters_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -1,4 +1,4 @@
-/* AF PHP Compatibility Scanner admin screen. Plain JavaScript, no build step. */
+/* ApplyFilters PHP Upgrade Readiness admin screen. Plain JavaScript, no build step. */
 ( function () {
 	'use strict';
 

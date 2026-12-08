@@ -1,7 +1,7 @@
 name: Build plugin zip
 
 # Builds the plugin zip that goes to WordPress.org: the plugin files in an
-# af-php-compatibility-scanner/ folder, without the development files marked
+# applyfilters-php-upgrade-readiness/ folder, without the development files marked
 # export-ignore in .gitattributes. Nothing is sent to WordPress.org; releases are
 # committed to SVN by hand.
 #
@@ -19,7 +19,7 @@ permissions:
   contents: write
 
 env:
-  SLUG: af-php-compatibility-scanner
+  SLUG: applyfilters-php-upgrade-readiness
 
 jobs:
   build:
