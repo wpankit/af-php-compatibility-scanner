@@ -1,11 +1,11 @@
-# WPAnkit PHP Upgrade Readiness
+# PHP Upgrade Readiness
 
 [![Coding Standards](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/coding-standards.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/coding-standards.yml)
 [![Tests](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/tests.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/tests.yml)
 [![Plugin Check](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/plugin-check.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-![WPAnkit PHP Upgrade Readiness](.wordpress-org/banner-1544x500.png)
+![PHP Upgrade Readiness](.wordpress-org/banner-1544x500.png)
 
 Check your plugins and themes before you change your site's PHP version. The scanner reads the code (it never runs it) and lists everything that PHP 8.1 to 8.6 removed or deprecated, with the file, the line and how to fix it.
 
@@ -89,4 +89,4 @@ Please report security issues privately, as described in [SECURITY.md](SECURITY.
 
 ## License
 
-[GPL-2.0-or-later](LICENSE). Made by [Ankit Panchal](https://wpankit.com/).
+[GPL-2.0-or-later](LICENSE). Made by [ApplyFilters](https://applyfilters.com/).

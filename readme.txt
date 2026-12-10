@@ -1,4 +1,4 @@
-=== WPAnkit PHP Upgrade Readiness ===
+=== PHP Upgrade Readiness ===
 Contributors: ankitmaru
 Tags: php, compatibility, php 8, upgrade, scanner
 Requires at least: 6.0
@@ -14,9 +14,9 @@ Check your plugins and themes before a PHP upgrade. Finds code that breaks or is
 
 Your host wants you on a newer PHP version. Will your site survive the switch?
 
-WPAnkit PHP Upgrade Readiness reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
+PHP Upgrade Readiness reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
 
-This plugin is not affiliated with or endorsed by the PHP Group.
+This plugin is made by ApplyFilters. It is not affiliated with or endorsed by the PHP Group.
 
 = What it checks =
 

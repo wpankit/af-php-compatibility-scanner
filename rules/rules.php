@@ -1,6 +1,6 @@
 <?php
 /**
- * Compatibility rules for WPAnkit PHP Upgrade Readiness.
+ * Compatibility rules for PHP Upgrade Readiness.
  *
  * Every rule comes from the official PHP migration guides:
  * https://www.php.net/manual/en/appendices.php (Migrating from PHP x to PHP y).

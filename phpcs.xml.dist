@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="WPAnkit PHP Upgrade Readiness">
-	<description>WordPress coding standards and PHP 7.2+ compatibility for WPAnkit PHP Upgrade Readiness.</description>
+<ruleset name="PHP Upgrade Readiness">
+	<description>WordPress coding standards and PHP 7.2+ compatibility for PHP Upgrade Readiness.</description>
 
 	<!-- What to check. -->
 	<file>.</file>

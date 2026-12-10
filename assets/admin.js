@@ -1,4 +1,4 @@
-/* WPAnkit PHP Upgrade Readiness admin screen. Plain JavaScript, no build step. */
+/* PHP Upgrade Readiness admin screen. Plain JavaScript, no build step. */
 ( function () {
 	'use strict';
 

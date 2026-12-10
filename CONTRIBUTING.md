@@ -1,4 +1,4 @@
-# Contributing to WPAnkit PHP Upgrade Readiness
+# Contributing to PHP Upgrade Readiness
 
 Thanks for helping improve the plugin. This guide explains how to report problems, suggest features and send code.
 
