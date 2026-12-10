@@ -2,7 +2,7 @@
 /**
  * Keeps a scan going with WP-Cron after the admin screen is closed.
  *
- * @package AF_PHP_Compatibility_Scanner
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

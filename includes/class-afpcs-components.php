@@ -2,7 +2,7 @@
 /**
  * Lists the plugins and themes installed on the site.
  *
- * @package AF_PHP_Compatibility_Scanner
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

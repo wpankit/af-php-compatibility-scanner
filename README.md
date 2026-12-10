@@ -1,11 +1,11 @@
-# AF PHP Compatibility Scanner
+# PHP Upgrade Readiness
 
-[![Coding Standards](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/coding-standards.yml/badge.svg)](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/coding-standards.yml)
-[![Tests](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/tests.yml/badge.svg)](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/tests.yml)
-[![Plugin Check](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/wpankit/af-php-compatibility-scanner/actions/workflows/plugin-check.yml)
+[![Coding Standards](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/coding-standards.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/coding-standards.yml)
+[![Tests](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/tests.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/tests.yml)
+[![Plugin Check](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/wpankit/wpankit-php-upgrade-readiness/actions/workflows/plugin-check.yml)
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/license-GPL--2.0--or--later-blue.svg)](LICENSE)
 
-![AF PHP Compatibility Scanner](.wordpress-org/banner-1544x500.png)
+![PHP Upgrade Readiness](.wordpress-org/banner-1544x500.png)
 
 Check your plugins and themes before you change your site's PHP version. The scanner reads the code (it never runs it) and lists everything that PHP 8.1 to 8.6 removed or deprecated, with the file, the line and how to fix it.
 
@@ -32,8 +32,8 @@ Clone the repository into a WordPress site's plugins folder and install the codi
 
 ```bash
 cd wp-content/plugins
-git clone https://github.com/wpankit/af-php-compatibility-scanner.git
-cd af-php-compatibility-scanner
+git clone https://github.com/wpankit/wpankit-php-upgrade-readiness.git
+cd wpankit-php-upgrade-readiness
 composer install
 ```
 
@@ -49,7 +49,7 @@ composer install
 
 | Path | Contents |
 |---|---|
-| `af-php-compatibility-scanner.php` | Plugin header, constants and bootstrap |
+| `wpankit-php-upgrade-readiness.php` | Plugin header, constants and bootstrap |
 | `rules/rules.php` | The rules, as data: what each PHP version removed or deprecated, and how to fix it |
 | `includes/` | Scanner, file listing, the time-boxed scan runner, background mode, admin screen, WP-CLI and abilities |
 | `assets/` | Admin screen script and styles (plain JavaScript, no build step) |
@@ -74,7 +74,7 @@ For maintainers:
 1. In a pull request, set the new version in the plugin header, in `AFPCS_VERSION` and in the `Stable tag` of `readme.txt`, and add the changelog entry.
 2. Merge it, then get the plugin zip from the **Build plugin zip** workflow:
    - run it by hand from `main` (Actions > Build plugin zip > Run workflow) and download the zip under **Artifacts** on the run's page, or
-   - [publish a release](https://github.com/wpankit/af-php-compatibility-scanner/releases/new) from `main` with the tag `X.Y.Z` or `vX.Y.Z`, and the zip is attached to the release.
+   - [publish a release](https://github.com/wpankit/wpankit-php-upgrade-readiness/releases/new) from `main` with the tag `X.Y.Z` or `vX.Y.Z`, and the zip is attached to the release.
 
    The workflow first checks that the three version numbers match (and the release tag, for a release). Don't use GitHub's "Source code (zip)" download: its folder name can differ from the plugin slug, so WordPress would install it as a second plugin.
 3. Commit the release to the WordPress.org SVN repository by hand: the zip's files to `tags/X.Y.Z` and `trunk`, and `.wordpress-org/` to `assets/` when the listing images change. Nothing in this repository has WordPress.org credentials.

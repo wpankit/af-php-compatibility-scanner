@@ -1,9 +1,9 @@
 {
-	"name": "wpankit/af-php-compatibility-scanner",
+	"name": "wpankit/wpankit-php-upgrade-readiness",
 	"description": "Check WordPress plugins and themes for code that breaks or is deprecated on PHP 8.1 to 8.6.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://wordpress.org/plugins/af-php-compatibility-scanner/",
+	"homepage": "https://wordpress.org/plugins/wpankit-php-upgrade-readiness/",
 	"authors": [
 		{
 			"name": "ApplyFilters",
@@ -11,10 +11,10 @@
 		}
 	],
 	"support": {
-		"issues": "https://github.com/wpankit/af-php-compatibility-scanner/issues",
-		"forum": "https://wordpress.org/support/plugin/af-php-compatibility-scanner/",
-		"source": "https://github.com/wpankit/af-php-compatibility-scanner",
-		"security": "https://github.com/wpankit/af-php-compatibility-scanner/security/policy"
+		"issues": "https://github.com/wpankit/wpankit-php-upgrade-readiness/issues",
+		"forum": "https://wordpress.org/support/plugin/wpankit-php-upgrade-readiness/",
+		"source": "https://github.com/wpankit/wpankit-php-upgrade-readiness",
+		"security": "https://github.com/wpankit/wpankit-php-upgrade-readiness/security/policy"
 	},
 	"require": {
 		"php": ">=7.2"

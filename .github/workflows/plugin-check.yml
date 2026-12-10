@@ -26,10 +26,10 @@ jobs:
       # Check the plugin exactly as it ships: .gitattributes keeps development files out.
       - name: Build the plugin as it ships
         run: |
-          mkdir -p build/af-php-compatibility-scanner
-          git archive HEAD | tar -x -C build/af-php-compatibility-scanner
+          mkdir -p build/wpankit-php-upgrade-readiness
+          git archive HEAD | tar -x -C build/wpankit-php-upgrade-readiness
 
       - name: Run Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: ./build/af-php-compatibility-scanner
+          build-dir: ./build/wpankit-php-upgrade-readiness
