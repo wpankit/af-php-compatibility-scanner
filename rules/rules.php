@@ -1,6 +1,6 @@
 <?php
 /**
- * Compatibility rules for ApplyFilters PHP Upgrade Readiness.
+ * Compatibility rules for WPAnkit PHP Upgrade Readiness.
  *
  * Every rule comes from the official PHP migration guides:
  * https://www.php.net/manual/en/appendices.php (Migrating from PHP x to PHP y).
@@ -12,7 +12,7 @@
  * This file holds data only. The scanner engine never needs to change when a
  * new PHP version is added here.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

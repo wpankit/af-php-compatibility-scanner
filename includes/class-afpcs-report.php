@@ -2,7 +2,7 @@
 /**
  * Turns a stored scan result into what the report shows for one PHP version.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

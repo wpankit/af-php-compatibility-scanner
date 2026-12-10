@@ -2,7 +2,7 @@
 /**
  * Shared scan actions, used by the admin screen and by the abilities.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -63,7 +63,7 @@ class AFPCS_Service {
 		}
 
 		if ( ! $chosen ) {
-			return new WP_Error( 'afpcs_nothing_to_scan', __( 'Choose at least one plugin or theme.', 'applyfilters-php-upgrade-readiness' ) );
+			return new WP_Error( 'afpcs_nothing_to_scan', __( 'Choose at least one plugin or theme.', 'wpankit-php-upgrade-readiness' ) );
 		}
 
 		delete_transient( 'afpcs_lock' );

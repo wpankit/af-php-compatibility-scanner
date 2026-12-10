@@ -6,7 +6,7 @@
  * the code. It works the same on PHP 7.2 to 8.6, so a site can be checked
  * before it is upgraded.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

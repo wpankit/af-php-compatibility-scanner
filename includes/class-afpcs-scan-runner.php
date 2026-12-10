@@ -7,7 +7,7 @@
  * So a scan can never hang a request, can be stopped at any time, and keeps
  * every result it has already found.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

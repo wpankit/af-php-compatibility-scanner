@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="ApplyFilters PHP Upgrade Readiness">
-	<description>WordPress coding standards and PHP 7.2+ compatibility for ApplyFilters PHP Upgrade Readiness.</description>
+<ruleset name="WPAnkit PHP Upgrade Readiness">
+	<description>WordPress coding standards and PHP 7.2+ compatibility for WPAnkit PHP Upgrade Readiness.</description>
 
 	<!-- What to check. -->
 	<file>.</file>
@@ -25,7 +25,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="applyfilters-php-upgrade-readiness"/>
+				<element value="wpankit-php-upgrade-readiness"/>
 			</property>
 		</properties>
 	</rule>

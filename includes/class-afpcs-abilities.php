@@ -6,7 +6,7 @@
  * Uses the Abilities API in WordPress 6.9 and newer. On older WordPress the
  * hooks never fire, so nothing is registered and nothing changes.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class AFPCS_Abilities {
 
 	const CATEGORY = 'php-compatibility';
-	const NS       = 'applyfilters-php-upgrade-readiness';
+	const NS       = 'wpankit-php-upgrade-readiness';
 
 	/**
 	 * Most places listed for one problem in get-results, to keep answers small.
@@ -44,8 +44,8 @@ class AFPCS_Abilities {
 		wp_register_ability_category(
 			self::CATEGORY,
 			array(
-				'label'       => __( 'PHP Compatibility', 'applyfilters-php-upgrade-readiness' ),
-				'description' => __( 'Check plugins and themes for code that breaks or is deprecated on newer PHP versions.', 'applyfilters-php-upgrade-readiness' ),
+				'label'       => __( 'PHP Compatibility', 'wpankit-php-upgrade-readiness' ),
+				'description' => __( 'Check plugins and themes for code that breaks or is deprecated on newer PHP versions.', 'wpankit-php-upgrade-readiness' ),
 			)
 		);
 	}
@@ -64,8 +64,8 @@ class AFPCS_Abilities {
 		wp_register_ability(
 			self::NS . '/get-results',
 			array(
-				'label'               => __( 'Get PHP compatibility results', 'applyfilters-php-upgrade-readiness' ),
-				'description'         => __( 'Returns the results of the last PHP compatibility scan of this site, checked against one PHP version: for each plugin and theme, how many places may break (removed code), how many are deprecated (warnings) and how many are low risk (guarded). Give "id" to also get every problem in one plugin or theme, with file, line, code and how to fix it. Results are only as fresh as the last scan: if "stale" is true or nothing was scanned yet, run start-scan and continue-scan first. A static scan cannot see problems that only appear while code runs, so advise testing on staging before switching PHP.', 'applyfilters-php-upgrade-readiness' ),
+				'label'               => __( 'Get PHP compatibility results', 'wpankit-php-upgrade-readiness' ),
+				'description'         => __( 'Returns the results of the last PHP compatibility scan of this site, checked against one PHP version: for each plugin and theme, how many places may break (removed code), how many are deprecated (warnings) and how many are low risk (guarded). Give "id" to also get every problem in one plugin or theme, with file, line, code and how to fix it. Results are only as fresh as the last scan: if "stale" is true or nothing was scanned yet, run start-scan and continue-scan first. A static scan cannot see problems that only appear while code runs, so advise testing on staging before switching PHP.', 'wpankit-php-upgrade-readiness' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -73,11 +73,11 @@ class AFPCS_Abilities {
 						'target' => array(
 							'type'        => 'string',
 							'enum'        => $targets,
-							'description' => __( 'PHP version to check against. Default: the version last chosen on the scanner screen, or the newest.', 'applyfilters-php-upgrade-readiness' ),
+							'description' => __( 'PHP version to check against. Default: the version last chosen on the scanner screen, or the newest.', 'wpankit-php-upgrade-readiness' ),
 						),
 						'id'     => array(
 							'type'        => 'string',
-							'description' => __( 'Optional plugin or theme id from the "items" list, such as "plugin-woocommerce", to get its full list of problems.', 'applyfilters-php-upgrade-readiness' ),
+							'description' => __( 'Optional plugin or theme id from the "items" list, such as "plugin-woocommerce", to get its full list of problems.', 'wpankit-php-upgrade-readiness' ),
 						),
 					),
 					'additionalProperties' => false,
@@ -139,8 +139,8 @@ class AFPCS_Abilities {
 		wp_register_ability(
 			self::NS . '/start-scan',
 			array(
-				'label'               => __( 'Start a PHP compatibility scan', 'applyfilters-php-upgrade-readiness' ),
-				'description'         => __( 'Starts a new PHP compatibility scan of this site\'s plugins and themes. The scan only reads files; it never runs or changes them. It replaces the results of any earlier scan. The scan is done in short steps: after this, call continue-scan repeatedly until "status" is "done", then call get-results. By default only active plugins and the active theme are scanned.', 'applyfilters-php-upgrade-readiness' ),
+				'label'               => __( 'Start a PHP compatibility scan', 'wpankit-php-upgrade-readiness' ),
+				'description'         => __( 'Starts a new PHP compatibility scan of this site\'s plugins and themes. The scan only reads files; it never runs or changes them. It replaces the results of any earlier scan. The scan is done in short steps: after this, call continue-scan repeatedly until "status" is "done", then call get-results. By default only active plugins and the active theme are scanned.', 'wpankit-php-upgrade-readiness' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -148,12 +148,12 @@ class AFPCS_Abilities {
 						'scope' => array(
 							'type'        => 'string',
 							'enum'        => array( 'active', 'all' ),
-							'description' => __( 'What to scan when "ids" is not given: "active" (default) or "all" installed plugins and themes.', 'applyfilters-php-upgrade-readiness' ),
+							'description' => __( 'What to scan when "ids" is not given: "active" (default) or "all" installed plugins and themes.', 'wpankit-php-upgrade-readiness' ),
 						),
 						'ids'   => array(
 							'type'        => 'array',
 							'items'       => array( 'type' => 'string' ),
-							'description' => __( 'Optional ids of the plugins and themes to scan, such as "plugin-woocommerce" or "theme-twentytwentyfive". The id is "plugin-" or "theme-" followed by the folder name.', 'applyfilters-php-upgrade-readiness' ),
+							'description' => __( 'Optional ids of the plugins and themes to scan, such as "plugin-woocommerce" or "theme-twentytwentyfive". The id is "plugin-" or "theme-" followed by the folder name.', 'wpankit-php-upgrade-readiness' ),
 						),
 					),
 					'additionalProperties' => false,
@@ -177,8 +177,8 @@ class AFPCS_Abilities {
 		wp_register_ability(
 			self::NS . '/continue-scan',
 			array(
-				'label'               => __( 'Continue the PHP compatibility scan', 'applyfilters-php-upgrade-readiness' ),
-				'description'         => __( 'Scans for a few more seconds and returns progress. Call it again while "status" is "running". When "status" is "done", call get-results. A scan stopped on the scanner screen is continued from where it stopped.', 'applyfilters-php-upgrade-readiness' ),
+				'label'               => __( 'Continue the PHP compatibility scan', 'wpankit-php-upgrade-readiness' ),
+				'description'         => __( 'Scans for a few more seconds and returns progress. Call it again while "status" is "running". When "status" is "done", call get-results. A scan stopped on the scanner screen is continued from where it stopped.', 'wpankit-php-upgrade-readiness' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'                 => 'object',
@@ -253,7 +253,7 @@ class AFPCS_Abilities {
 			$id     = sanitize_key( $input['id'] );
 			$result = afpcs_runner()->result( $id );
 			if ( ! $result ) {
-				return new WP_Error( 'afpcs_no_result', __( 'No scan result for this id. Check the id in "items", or run a new scan that includes it.', 'applyfilters-php-upgrade-readiness' ) );
+				return new WP_Error( 'afpcs_no_result', __( 'No scan result for this id. Check the id in "items", or run a new scan that includes it.', 'wpankit-php-upgrade-readiness' ) );
 			}
 			$report = new AFPCS_Report( afpcs_rules() );
 			$groups = array();

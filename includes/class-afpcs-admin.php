@@ -2,7 +2,7 @@
 /**
  * Admin screen: Tools > PHP Readiness.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class AFPCS_Admin {
 
-	const PAGE       = 'applyfilters-php-upgrade-readiness';
+	const PAGE       = 'wpankit-php-upgrade-readiness';
 	const CAPABILITY = 'manage_options';
 	const NONCE      = 'afpcs_scan';
 
@@ -43,8 +43,8 @@ class AFPCS_Admin {
 	 */
 	public function add_menu() {
 		$this->hook = (string) add_management_page(
-			__( 'PHP Upgrade Readiness', 'applyfilters-php-upgrade-readiness' ),
-			__( 'PHP Readiness', 'applyfilters-php-upgrade-readiness' ),
+			__( 'PHP Upgrade Readiness', 'wpankit-php-upgrade-readiness' ),
+			__( 'PHP Readiness', 'wpankit-php-upgrade-readiness' ),
 			self::CAPABILITY,
 			self::PAGE,
 			array( $this, 'render' )
@@ -61,7 +61,7 @@ class AFPCS_Admin {
 		$link = sprintf(
 			'<a href="%s">%s</a>',
 			esc_url( admin_url( 'tools.php?page=' . self::PAGE ) ),
-			esc_html__( 'Scan', 'applyfilters-php-upgrade-readiness' )
+			esc_html__( 'Scan', 'wpankit-php-upgrade-readiness' )
 		);
 		array_unshift( $links, $link );
 		return $links;
@@ -116,12 +116,12 @@ class AFPCS_Admin {
 		}
 		?>
 		<div class="wrap afpcs">
-			<h1><?php esc_html_e( 'PHP Upgrade Readiness', 'applyfilters-php-upgrade-readiness' ); ?></h1>
+			<h1><?php esc_html_e( 'PHP Upgrade Readiness', 'wpankit-php-upgrade-readiness' ); ?></h1>
 			<p class="afpcs-lead">
-				<?php esc_html_e( 'Check your plugins and themes before you change the PHP version of your site. The scan reads the code and never runs it.', 'applyfilters-php-upgrade-readiness' ); ?>
+				<?php esc_html_e( 'Check your plugins and themes before you change the PHP version of your site. The scan reads the code and never runs it.', 'wpankit-php-upgrade-readiness' ); ?>
 			</p>
 			<div id="afpcs-app">
-				<noscript><p><?php esc_html_e( 'This screen needs JavaScript.', 'applyfilters-php-upgrade-readiness' ); ?></p></noscript>
+				<noscript><p><?php esc_html_e( 'This screen needs JavaScript.', 'wpankit-php-upgrade-readiness' ); ?></p></noscript>
 			</div>
 		</div>
 		<?php
@@ -137,7 +137,7 @@ class AFPCS_Admin {
 		$ids = isset( $_POST['ids'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['ids'] ) ) : array();
 
 		if ( ! $ids ) {
-			wp_send_json_error( array( 'message' => __( 'Choose at least one plugin or theme.', 'applyfilters-php-upgrade-readiness' ) ) );
+			wp_send_json_error( array( 'message' => __( 'Choose at least one plugin or theme.', 'wpankit-php-upgrade-readiness' ) ) );
 		}
 
 		$started = AFPCS_Service::start( $ids );
@@ -202,7 +202,7 @@ class AFPCS_Admin {
 		$id     = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
 		$result = afpcs_runner()->result( $id );
 		if ( ! $result ) {
-			wp_send_json_error( array( 'message' => __( 'No result for this item. Run the scan again.', 'applyfilters-php-upgrade-readiness' ) ) );
+			wp_send_json_error( array( 'message' => __( 'No result for this item. Run the scan again.', 'wpankit-php-upgrade-readiness' ) ) );
 		}
 
 		$report = new AFPCS_Report( afpcs_rules() );
@@ -223,7 +223,7 @@ class AFPCS_Admin {
 	private function check_request() {
 		check_ajax_referer( self::NONCE, 'nonce' );
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'applyfilters-php-upgrade-readiness' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'wpankit-php-upgrade-readiness' ) ), 403 );
 		}
 	}
 
@@ -277,73 +277,73 @@ class AFPCS_Admin {
 	 */
 	private function strings() {
 		return array(
-			'yourPhp'        => __( 'Your site runs PHP', 'applyfilters-php-upgrade-readiness' ),
-			'checkFor'       => __( 'Check for PHP', 'applyfilters-php-upgrade-readiness' ),
-			'whatToScan'     => __( 'What to scan', 'applyfilters-php-upgrade-readiness' ),
-			'selectActive'   => __( 'Active only', 'applyfilters-php-upgrade-readiness' ),
-			'selectAll'      => __( 'All', 'applyfilters-php-upgrade-readiness' ),
-			'selectNone'     => __( 'None', 'applyfilters-php-upgrade-readiness' ),
-			'plugin'         => __( 'Plugin', 'applyfilters-php-upgrade-readiness' ),
-			'theme'          => __( 'Theme', 'applyfilters-php-upgrade-readiness' ),
-			'active'         => __( 'Active', 'applyfilters-php-upgrade-readiness' ),
-			'inactive'       => __( 'Inactive', 'applyfilters-php-upgrade-readiness' ),
-			'selected'       => __( 'selected', 'applyfilters-php-upgrade-readiness' ),
-			'start'          => __( 'Start scan', 'applyfilters-php-upgrade-readiness' ),
-			'startNew'       => __( 'Start a new scan', 'applyfilters-php-upgrade-readiness' ),
-			'stop'           => __( 'Stop', 'applyfilters-php-upgrade-readiness' ),
-			'stopping'       => __( 'Stopping…', 'applyfilters-php-upgrade-readiness' ),
-			'resume'         => __( 'Continue scan', 'applyfilters-php-upgrade-readiness' ),
-			'clear'          => __( 'Delete results', 'applyfilters-php-upgrade-readiness' ),
-			'scanning'       => __( 'Scanning', 'applyfilters-php-upgrade-readiness' ),
-			'preparing'      => __( 'Preparing…', 'applyfilters-php-upgrade-readiness' ),
+			'yourPhp'        => __( 'Your site runs PHP', 'wpankit-php-upgrade-readiness' ),
+			'checkFor'       => __( 'Check for PHP', 'wpankit-php-upgrade-readiness' ),
+			'whatToScan'     => __( 'What to scan', 'wpankit-php-upgrade-readiness' ),
+			'selectActive'   => __( 'Active only', 'wpankit-php-upgrade-readiness' ),
+			'selectAll'      => __( 'All', 'wpankit-php-upgrade-readiness' ),
+			'selectNone'     => __( 'None', 'wpankit-php-upgrade-readiness' ),
+			'plugin'         => __( 'Plugin', 'wpankit-php-upgrade-readiness' ),
+			'theme'          => __( 'Theme', 'wpankit-php-upgrade-readiness' ),
+			'active'         => __( 'Active', 'wpankit-php-upgrade-readiness' ),
+			'inactive'       => __( 'Inactive', 'wpankit-php-upgrade-readiness' ),
+			'selected'       => __( 'selected', 'wpankit-php-upgrade-readiness' ),
+			'start'          => __( 'Start scan', 'wpankit-php-upgrade-readiness' ),
+			'startNew'       => __( 'Start a new scan', 'wpankit-php-upgrade-readiness' ),
+			'stop'           => __( 'Stop', 'wpankit-php-upgrade-readiness' ),
+			'stopping'       => __( 'Stopping…', 'wpankit-php-upgrade-readiness' ),
+			'resume'         => __( 'Continue scan', 'wpankit-php-upgrade-readiness' ),
+			'clear'          => __( 'Delete results', 'wpankit-php-upgrade-readiness' ),
+			'scanning'       => __( 'Scanning', 'wpankit-php-upgrade-readiness' ),
+			'preparing'      => __( 'Preparing…', 'wpankit-php-upgrade-readiness' ),
 			/* translators: %1$s: number of files found so far. */
-			'listing'        => __( 'listing files (%1$s found)…', 'applyfilters-php-upgrade-readiness' ),
+			'listing'        => __( 'listing files (%1$s found)…', 'wpankit-php-upgrade-readiness' ),
 			/* translators: %1$s: files scanned so far, %2$s: files in this plugin or theme. */
-			'fileOf'         => __( 'file %1$s of %2$s', 'applyfilters-php-upgrade-readiness' ),
-			'background'     => AFPCS_Background::enabled() ? __( 'You can leave this page. The scan carries on in the background.', 'applyfilters-php-upgrade-readiness' ) : '',
+			'fileOf'         => __( 'file %1$s of %2$s', 'wpankit-php-upgrade-readiness' ),
+			'background'     => AFPCS_Background::enabled() ? __( 'You can leave this page. The scan carries on in the background.', 'wpankit-php-upgrade-readiness' ) : '',
 			/* translators: %1$s: plugins and themes finished, %2$s: plugins and themes in the scan. */
-			'doneOf'         => __( '%1$s of %2$s finished', 'applyfilters-php-upgrade-readiness' ),
-			'stoppedNote'    => __( 'The scan was stopped. Everything found so far is kept below.', 'applyfilters-php-upgrade-readiness' ),
-			'retrying'       => __( 'The server did not answer. Trying again…', 'applyfilters-php-upgrade-readiness' ),
-			'failed'         => __( 'The server did not answer several times in a row. The scan is paused and nothing is lost. Press "Continue scan" to try again.', 'applyfilters-php-upgrade-readiness' ),
-			'results'        => __( 'Results for PHP', 'applyfilters-php-upgrade-readiness' ),
-			'sumErrors'      => __( 'May break', 'applyfilters-php-upgrade-readiness' ),
-			'sumWarnings'    => __( 'Have warnings', 'applyfilters-php-upgrade-readiness' ),
-			'sumClean'       => __( 'Nothing found', 'applyfilters-php-upgrade-readiness' ),
-			'colName'        => __( 'Name', 'applyfilters-php-upgrade-readiness' ),
-			'colResult'      => __( 'Result', 'applyfilters-php-upgrade-readiness' ),
-			'colErrors'      => __( 'Errors', 'applyfilters-php-upgrade-readiness' ),
-			'colWarnings'    => __( 'Warnings', 'applyfilters-php-upgrade-readiness' ),
-			'colGuarded'     => __( 'Low risk', 'applyfilters-php-upgrade-readiness' ),
-			'colFiles'       => __( 'Files', 'applyfilters-php-upgrade-readiness' ),
-			'verdictError'   => __( 'May break', 'applyfilters-php-upgrade-readiness' ),
-			'verdictWarning' => __( 'Works, with warnings', 'applyfilters-php-upgrade-readiness' ),
-			'verdictClean'   => __( 'Nothing found', 'applyfilters-php-upgrade-readiness' ),
-			'verdictPartial' => __( 'Not finished', 'applyfilters-php-upgrade-readiness' ),
-			'show'           => __( 'Show details', 'applyfilters-php-upgrade-readiness' ),
-			'hide'           => __( 'Hide details', 'applyfilters-php-upgrade-readiness' ),
-			'loading'        => __( 'Loading…', 'applyfilters-php-upgrade-readiness' ),
-			'removedIn'      => __( 'Removed in PHP', 'applyfilters-php-upgrade-readiness' ),
-			'deprecatedIn'   => __( 'Deprecated in PHP', 'applyfilters-php-upgrade-readiness' ),
-			'tagError'       => __( 'Error', 'applyfilters-php-upgrade-readiness' ),
-			'tagWarning'     => __( 'Warning', 'applyfilters-php-upgrade-readiness' ),
-			'tagGuarded'     => __( 'Low risk', 'applyfilters-php-upgrade-readiness' ),
-			'howToFix'       => __( 'How to fix:', 'applyfilters-php-upgrade-readiness' ),
-			'place'          => __( '1 place', 'applyfilters-php-upgrade-readiness' ),
+			'doneOf'         => __( '%1$s of %2$s finished', 'wpankit-php-upgrade-readiness' ),
+			'stoppedNote'    => __( 'The scan was stopped. Everything found so far is kept below.', 'wpankit-php-upgrade-readiness' ),
+			'retrying'       => __( 'The server did not answer. Trying again…', 'wpankit-php-upgrade-readiness' ),
+			'failed'         => __( 'The server did not answer several times in a row. The scan is paused and nothing is lost. Press "Continue scan" to try again.', 'wpankit-php-upgrade-readiness' ),
+			'results'        => __( 'Results for PHP', 'wpankit-php-upgrade-readiness' ),
+			'sumErrors'      => __( 'May break', 'wpankit-php-upgrade-readiness' ),
+			'sumWarnings'    => __( 'Have warnings', 'wpankit-php-upgrade-readiness' ),
+			'sumClean'       => __( 'Nothing found', 'wpankit-php-upgrade-readiness' ),
+			'colName'        => __( 'Name', 'wpankit-php-upgrade-readiness' ),
+			'colResult'      => __( 'Result', 'wpankit-php-upgrade-readiness' ),
+			'colErrors'      => __( 'Errors', 'wpankit-php-upgrade-readiness' ),
+			'colWarnings'    => __( 'Warnings', 'wpankit-php-upgrade-readiness' ),
+			'colGuarded'     => __( 'Low risk', 'wpankit-php-upgrade-readiness' ),
+			'colFiles'       => __( 'Files', 'wpankit-php-upgrade-readiness' ),
+			'verdictError'   => __( 'May break', 'wpankit-php-upgrade-readiness' ),
+			'verdictWarning' => __( 'Works, with warnings', 'wpankit-php-upgrade-readiness' ),
+			'verdictClean'   => __( 'Nothing found', 'wpankit-php-upgrade-readiness' ),
+			'verdictPartial' => __( 'Not finished', 'wpankit-php-upgrade-readiness' ),
+			'show'           => __( 'Show details', 'wpankit-php-upgrade-readiness' ),
+			'hide'           => __( 'Hide details', 'wpankit-php-upgrade-readiness' ),
+			'loading'        => __( 'Loading…', 'wpankit-php-upgrade-readiness' ),
+			'removedIn'      => __( 'Removed in PHP', 'wpankit-php-upgrade-readiness' ),
+			'deprecatedIn'   => __( 'Deprecated in PHP', 'wpankit-php-upgrade-readiness' ),
+			'tagError'       => __( 'Error', 'wpankit-php-upgrade-readiness' ),
+			'tagWarning'     => __( 'Warning', 'wpankit-php-upgrade-readiness' ),
+			'tagGuarded'     => __( 'Low risk', 'wpankit-php-upgrade-readiness' ),
+			'howToFix'       => __( 'How to fix:', 'wpankit-php-upgrade-readiness' ),
+			'place'          => __( '1 place', 'wpankit-php-upgrade-readiness' ),
 			/* translators: %1$s: number of places in the code. */
-			'places'         => __( '%1$s places', 'applyfilters-php-upgrade-readiness' ),
-			'line'           => __( 'line', 'applyfilters-php-upgrade-readiness' ),
-			'guardedNote'    => __( 'Low risk: the code checks that this exists before using it, or ships its own replacement.', 'applyfilters-php-upgrade-readiness' ),
-			'skippedTitle'   => __( 'Files that were not checked', 'applyfilters-php-upgrade-readiness' ),
-			'skipTooLarge'   => __( 'too large', 'applyfilters-php-upgrade-readiness' ),
-			'skipLowMemory'  => __( 'not enough memory', 'applyfilters-php-upgrade-readiness' ),
-			'skipUnreadable' => __( 'could not be read', 'applyfilters-php-upgrade-readiness' ),
-			'stale'          => __( 'These results come from an older version of the scanner and may be out of date. Start a new scan to refresh them.', 'applyfilters-php-upgrade-readiness' ),
-			'errorNote'      => __( '"May break" means the code calls something this PHP version removed. If that code runs, PHP stops with a fatal error. Some of it only runs in rare cases, so a site can work fine until it does.', 'applyfilters-php-upgrade-readiness' ),
-			'truncated'      => __( 'This item has more findings than the report keeps. Fix the ones listed and scan again.', 'applyfilters-php-upgrade-readiness' ),
-			'nothingFound'   => __( 'Nothing found for this PHP version.', 'applyfilters-php-upgrade-readiness' ),
-			'limits'         => __( 'The scan checks code for functions, constants and syntax that PHP removed or deprecated. It cannot see problems that only appear while the code runs, so test on a staging site before you switch.', 'applyfilters-php-upgrade-readiness' ),
-			'error'          => __( 'Something went wrong. Reload the page and try again.', 'applyfilters-php-upgrade-readiness' ),
+			'places'         => __( '%1$s places', 'wpankit-php-upgrade-readiness' ),
+			'line'           => __( 'line', 'wpankit-php-upgrade-readiness' ),
+			'guardedNote'    => __( 'Low risk: the code checks that this exists before using it, or ships its own replacement.', 'wpankit-php-upgrade-readiness' ),
+			'skippedTitle'   => __( 'Files that were not checked', 'wpankit-php-upgrade-readiness' ),
+			'skipTooLarge'   => __( 'too large', 'wpankit-php-upgrade-readiness' ),
+			'skipLowMemory'  => __( 'not enough memory', 'wpankit-php-upgrade-readiness' ),
+			'skipUnreadable' => __( 'could not be read', 'wpankit-php-upgrade-readiness' ),
+			'stale'          => __( 'These results come from an older version of the scanner and may be out of date. Start a new scan to refresh them.', 'wpankit-php-upgrade-readiness' ),
+			'errorNote'      => __( '"May break" means the code calls something this PHP version removed. If that code runs, PHP stops with a fatal error. Some of it only runs in rare cases, so a site can work fine until it does.', 'wpankit-php-upgrade-readiness' ),
+			'truncated'      => __( 'This item has more findings than the report keeps. Fix the ones listed and scan again.', 'wpankit-php-upgrade-readiness' ),
+			'nothingFound'   => __( 'Nothing found for this PHP version.', 'wpankit-php-upgrade-readiness' ),
+			'limits'         => __( 'The scan checks code for functions, constants and syntax that PHP removed or deprecated. It cannot see problems that only appear while the code runs, so test on a staging site before you switch.', 'wpankit-php-upgrade-readiness' ),
+			'error'          => __( 'Something went wrong. Reload the page and try again.', 'wpankit-php-upgrade-readiness' ),
 		);
 	}
 }

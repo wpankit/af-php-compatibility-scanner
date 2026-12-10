@@ -2,7 +2,7 @@
 /**
  * Keeps scan state and results in the WordPress options table.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -2,7 +2,7 @@
 /**
  * Loads the rules file and answers questions about a rule.
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

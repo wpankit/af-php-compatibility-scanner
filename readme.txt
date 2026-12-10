@@ -1,4 +1,4 @@
-=== ApplyFilters PHP Upgrade Readiness ===
+=== WPAnkit PHP Upgrade Readiness ===
 Contributors: ankitmaru
 Tags: php, compatibility, php 8, upgrade, scanner
 Requires at least: 6.0
@@ -14,9 +14,9 @@ Check your plugins and themes before a PHP upgrade. Finds code that breaks or is
 
 Your host wants you on a newer PHP version. Will your site survive the switch?
 
-ApplyFilters PHP Upgrade Readiness reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
+WPAnkit PHP Upgrade Readiness reads the code of your plugins and themes and lists everything that stops working, or starts showing warnings, on the PHP version you pick. Each problem comes with the file, the line, the code itself and a plain-language fix.
 
-This plugin is made by ApplyFilters. It is not affiliated with or endorsed by the PHP Group.
+This plugin is not affiliated with or endorsed by the PHP Group.
 
 = What it checks =
 
@@ -58,9 +58,9 @@ Add `--all` to include inactive plugins and themes, and `--details` to print eve
 
 On WordPress 6.9 and newer, the scanner registers three abilities with the WordPress Abilities API:
 
-* `applyfilters-php-upgrade-readiness/start-scan`: start a scan of active plugins and themes, all of them, or the ones you name.
-* `applyfilters-php-upgrade-readiness/continue-scan`: scan a few more seconds and report progress.
-* `applyfilters-php-upgrade-readiness/get-results`: the results for any PHP version, and the full problem list for one plugin or theme.
+* `wpankit-php-upgrade-readiness/start-scan`: start a scan of active plugins and themes, all of them, or the ones you name.
+* `wpankit-php-upgrade-readiness/continue-scan`: scan a few more seconds and report progress.
+* `wpankit-php-upgrade-readiness/get-results`: the results for any PHP version, and the full problem list for one plugin or theme.
 
 Through the WordPress MCP adapter, an AI assistant can then answer "Is this site ready for PHP 8.5?" on its own, and an agency can check many sites the same way. Only administrators can use the abilities, and they are also available in the REST API under `/wp-abilities/v1/`.
 

@@ -5,9 +5,9 @@
  * Never ships (export-ignore). Run with every PHP version the plugin supports:
  *   php tests/run.php   (or: composer test)
  * To test another copy of the plugin:
- *   AFPCS_PLUGIN_DIR=/path/to/applyfilters-php-upgrade-readiness php tests/run.php
+ *   AFPCS_PLUGIN_DIR=/path/to/wpankit-php-upgrade-readiness php tests/run.php
  *
- * @package ApplyFilters_PHP_Upgrade_Readiness
+ * @package WPAnkit_PHP_Upgrade_Readiness
  */
 
 define( 'ABSPATH', __DIR__ . '/' ); // The plugin files stop without it.
